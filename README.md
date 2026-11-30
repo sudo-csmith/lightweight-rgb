@@ -21,12 +21,19 @@ Choose a colour or an effect and it stays that way. The app can start with Windo
 
 - Windows 10 or 11, 64-bit. Tested on Windows 11.
 - A Corsair K65 PLUS connected with its **USB cable**.
-- Microsoft's free [.NET Desktop Runtime 10 (x64)](https://dotnet.microsoft.com/download/dotnet/10.0). The installer tells you if it's missing.
+- Microsoft's free [.NET Desktop Runtime 10 (x64)](https://aka.ms/dotnet-core-applaunch?framework=Microsoft.WindowsDesktop.App&framework_version=10.0.0&arch=x64&rid=win-x64&os=win10&gui=true). If it's missing, the installer and the app both tell you and link to Microsoft's download.
 - No other lighting app (iCUE, OpenRGB, SignalRGB) controlling the keyboard at the same time.
 
 ## Download
 
-Get the latest version from the [Releases page](https://github.com/sudo-csmith/lightweight-rgb/releases). There are two ways to run it:
+**You need Microsoft's free .NET Desktop Runtime 10 (x64).** If your PC doesn't have it:
+
+- **Installer:** before installing, it says the runtime is missing and offers to open Microsoft's download. Setup still installs the app; start it once the runtime is installed.
+- **Portable:** Windows shows Microsoft's own message, *"You must install .NET Desktop Runtime to run this application."*, with a **Download it now** button.
+
+Both go straight to Microsoft's official [.NET 10 Desktop Runtime (Windows x64) download page](https://aka.ms/dotnet-core-applaunch?framework=Microsoft.WindowsDesktop.App&framework_version=10.0.0&arch=x64&rid=win-x64&os=win10&gui=true), which starts the download automatically (about 57 MB). You can also install it first from that link.
+
+Get Lightweight RGB from the [Releases page](https://github.com/sudo-csmith/lightweight-rgb/releases). There are two ways to run it:
 
 | Download | What it is |
 |---|---|

@@ -62,7 +62,9 @@ Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags
 [Code]
 const
   RunKey = 'Software\Microsoft\Windows\CurrentVersion\Run';
-  RuntimeUrl = 'https://dotnet.microsoft.com/download/dotnet/10.0';
+  { Microsoft's official link for the .NET 10 Desktop Runtime (x64), the same one .NET's own launcher uses.
+    It opens Microsoft's download page for the latest 10.0 release, which starts the download automatically. }
+  RuntimeUrl = 'https://aka.ms/dotnet-core-applaunch?framework=Microsoft.WindowsDesktop.App&framework_version=10.0.0&arch=x64&rid=win-x64&os=win10&gui=true';
 
 { True if Microsoft's .NET Desktop Runtime 10 or newer (x64) is installed. }
 function HasDesktopRuntime(): Boolean;
@@ -104,7 +106,8 @@ begin
   Result := True;
   if not HasDesktopRuntime() and not WizardSilent() then
     if MsgBox('Lightweight RGB needs Microsoft''s free .NET Desktop Runtime 10 (x64), which isn''t installed yet.' + #13#10#13#10 +
-              'Setup will continue. Open Microsoft''s download page now?', mbConfirmation, MB_YESNO) = IDYES then
+              'Download it from Microsoft now? This opens Microsoft''s official .NET 10 Desktop Runtime download page, and the download starts automatically.' + #13#10#13#10 +
+              'Setup will continue either way.', mbConfirmation, MB_YESNO) = IDYES then
       ShellExec('open', RuntimeUrl, '', '', SW_SHOWNORMAL, ewNoWait, ErrorCode);
 end;
 
