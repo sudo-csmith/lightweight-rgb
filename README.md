@@ -1,12 +1,13 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.svg">
+  <img alt="Lightweight RGB: lightweight lighting control for your keyboard. No vendor suite needed." src="docs/banner-light.svg" width="1280">
+</picture>
+
 # Lightweight RGB
 
 A small, simple Windows tray app for the **Corsair K65 PLUS RGB** keyboard, unofficial and not affiliated with Corsair.
 
 Choose a colour or an effect and it stays that way. The app can start with Windows, remembers your settings, and barely uses any CPU or memory. You don't need iCUE.
-
-<!-- Screenshot placeholder: save a screenshot of the editor as docs/screenshot.png, then uncomment the next line. -->
-<!-- ![The Lightweight RGB editor](docs/screenshot.png) -->
-*Screenshot coming soon.*
 
 ## Features
 
@@ -83,6 +84,8 @@ You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) an
 ```
 
 It creates the installer, the portable zip and `SHA256SUMS.txt` in `dist\`. Official releases are built only by GitHub Actions from the tagged source ([workflow](.github/workflows/release.yml)), never on a personal PC.
+
+The banner at the top of this page is drawn by `tools\make-banner.ps1`, which needs Microsoft Edge or Google Chrome to export the PNGs.
 
 ## Troubleshooting
 

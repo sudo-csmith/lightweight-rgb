@@ -19,6 +19,12 @@ The Setup program is made with Inno Setup (https://jrsoftware.org/isinfo.php).
 Copyright (C) 1997-2026 Jordan Russell. Portions Copyright (C) 2000-2026 Martijn Laan.
 Inno Setup License: https://github.com/jrsoftware/issrc/blob/main/license.txt
 
+## Inter typeface (README banner only)
+
+The words in the README banner (`docs/banner-*.svg` and `.png`) are outlines of the Inter typeface
+(https://rsms.me/inter/), Copyright (c) 2016 The Inter Project Authors, licensed under the SIL Open Font
+License 1.1. The font itself is not included in this repository or in the downloads.
+
 ## OpenRGB (credit only)
 
 Protocol details were learned from OpenRGB's GPL-2.0 Corsair driver; no OpenRGB code is included.
