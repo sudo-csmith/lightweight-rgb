@@ -21,7 +21,7 @@ Choose a colour or an effect and it stays that way. The app starts with Windows,
 
 - Windows 10 or 11, 64-bit. Tested on Windows 11.
 - A Corsair K65 PLUS connected with its **USB cable**.
-- The [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) to build it. Running it needs the .NET 8 Desktop Runtime, which the SDK includes.
+- The [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) to build it. Running it needs the .NET 10 Desktop Runtime, which the SDK includes.
 - No other lighting app (iCUE, OpenRGB, SignalRGB) controlling the keyboard at the same time.
 
 ## Install
