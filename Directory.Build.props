@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Keep local folder paths (which include your Windows user name) out of compiled files and debug symbols. -->
+    <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
+  </PropertyGroup>
+</Project>

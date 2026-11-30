@@ -1,0 +1,19 @@
+# Build output (contains local folder paths)
+bin/
+obj/
+publish/
+out/
+
+# IDE and user-specific files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Personal or machine-specific files
+*.lnk
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
