@@ -9,6 +9,8 @@ A small, simple Windows tray app for the **Corsair K65 PLUS RGB** keyboard, unof
 
 Choose a colour or an effect and it stays that way. The app can start with Windows, remembers your settings, and barely uses any CPU or memory. You don't need iCUE.
 
+> **Unofficial:** not made by, affiliated with or endorsed by Corsair. It sends commands to your keyboard, so use it at your own risk; see the [Disclaimer](#disclaimer).
+
 ## Features
 
 - **Effects:** static colour, custom per-key colours, gradient, breathing, colour cycle, rainbow wave, reactive (keys light up when pressed), ripple, and off.
@@ -116,10 +118,13 @@ The K65 PLUS uses Corsair's undocumented "Bragi" USB HID protocol:
 
 Protocol details were learned from [OpenRGB](https://openrgb.org)'s GPL-2.0 Corsair driver; no OpenRGB code is included.
 
+## Disclaimer
+
+- **Unofficial.** Lightweight RGB is an independent project. It is not made by, affiliated with or endorsed by Corsair.
+- **Use at your own risk.** The app sends commands directly to your keyboard through an undocumented USB protocol, and it has only been tested on one K65 PLUS over USB. If the lighting misbehaves, choose **Exit** from the tray menu and the keyboard returns to its own lighting.
+- **No warranty.** It's provided "as is", without warranty of any kind, under the [MIT License](LICENSE).
+- **Trademarks.** Corsair, iCUE, K65 and Slipstream are trademarks of their respective owners, as is Windows. They're used only to say which keyboard this app works with.
+
 ## License
 
-[MIT](LICENSE). This is unofficial software that talks to the keyboard through an undocumented protocol, and it has only been tested on one K65 PLUS over USB. Use it at your own risk.
-
-The downloads include third-party notices for the .NET app host and Inno Setup; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-
-Corsair, iCUE, K65 and Slipstream are trademarks of their respective owners, as is Windows. They're used here only to say which keyboard this app works with.
+[MIT](LICENSE). The downloads include third-party notices for the .NET app host and Inno Setup; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
