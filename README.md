@@ -2,7 +2,7 @@
 
 A small, simple Windows tray app for the **Corsair K65 PLUS RGB** keyboard, unofficial and not affiliated with Corsair.
 
-Choose a colour or an effect and it stays that way. The app starts with Windows, remembers your settings, and barely uses any CPU or memory. You don't need iCUE.
+Choose a colour or an effect and it stays that way. The app can start with Windows, remembers your settings, and barely uses any CPU or memory. You don't need iCUE.
 
 <!-- Screenshot placeholder: save a screenshot of the editor as docs/screenshot.png, then uncomment the next line. -->
 <!-- ![The Lightweight RGB editor](docs/screenshot.png) -->
@@ -13,7 +13,7 @@ Choose a colour or an effect and it stays that way. The app starts with Windows,
 - **Effects:** static colour, custom per-key colours, gradient, breathing, colour cycle, rainbow wave, reactive (keys light up when pressed), ripple, and off.
 - **Per-key painting:** click or drag on the on-screen keyboard, or tick *Paint by pressing keys* and press the real keys. Right-click a key to copy its colour.
 - **Brightness:** sets the keyboard's own hardware brightness.
-- **Starts with Windows** in the system tray, and saves every change automatically.
+- **Starts with Windows** in the system tray if you want it to, and saves every change automatically.
 - **Lightweight:** about 0.1% of one CPU core and around 50 MB of memory while it runs in the tray.
 - **Exit** hands the keyboard back to its own built-in lighting.
 
@@ -21,21 +21,22 @@ Choose a colour or an effect and it stays that way. The app starts with Windows,
 
 - Windows 10 or 11, 64-bit. Tested on Windows 11.
 - A Corsair K65 PLUS connected with its **USB cable**.
-- The [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) to build it. Running it needs the .NET 10 Desktop Runtime, which the SDK includes.
+- Microsoft's free [.NET Desktop Runtime 10 (x64)](https://dotnet.microsoft.com/download/dotnet/10.0). The installer tells you if it's missing.
 - No other lighting app (iCUE, OpenRGB, SignalRGB) controlling the keyboard at the same time.
 
-## Install
+## Download
 
-There are no ready-made downloads yet, so build it from source:
+Get the latest version from the [Releases page](https://github.com/sudo-csmith/lightweight-rgb/releases). There are two ways to run it:
 
-```powershell
-git clone https://github.com/sudo-csmith/lightweight-rgb.git
-cd lightweight-rgb
-dotnet publish src\App -c Release -o "$env:LOCALAPPDATA\Programs\LightweightRGB"
-& "$env:LOCALAPPDATA\Programs\LightweightRGB\LightweightRGB.exe"
-```
+| Download | What it is |
+|---|---|
+| `LightweightRGB-<version>-setup.exe` | **Installer.** Installs for your Windows user only, without admin rights. Adds a Start menu shortcut and an uninstaller under Settings → Apps. |
+| `LightweightRGB-<version>-portable.zip` | **Portable.** Unzip anywhere and run `LightweightRGB.exe`. Nothing is installed; to remove it, see [Uninstall](#uninstall). |
+| `SHA256SUMS.txt` | Checksums, to check your download matches the release. |
 
-The first time it runs, it opens the editor and turns on **Start with Windows**.
+**Not code-signed:** the downloads aren't signed with a code-signing certificate, so Windows SmartScreen may warn the first time you run them ("Windows protected your PC"). If you trust the download, choose **More info**, then **Run anyway**. You can compare the file with `SHA256SUMS.txt` first.
+
+The first time the app starts, it asks whether to start with Windows. Nothing is added to startup unless you say yes.
 
 ## Use
 
@@ -50,20 +51,31 @@ The first time it runs, it opens the editor and turns on **Start with Windows**.
 - **Onboard memory:** lighting isn't saved to the keyboard. While the app isn't running (PC off or asleep, or after Exit), the keyboard shows its own built-in lighting. Brightness is the exception: the keyboard keeps that.
 - **Network access or tracking:** it makes no network connections and has no telemetry.
 - **Keystroke logging:** the keypress effects and *Paint by pressing keys* need to know which key you pressed, so the app watches key presses only while one of those is in use. Keys are never stored or logged.
-- **Signed downloads or an installer:** you build it yourself, and Windows SmartScreen may warn about the unsigned exe.
+- **Startup without asking:** it's only added to Windows startup if you say yes, and you can turn that off from the tray icon.
 
 ## Files
 
 | What | Where |
 |---|---|
+| Installed app (installer only) | `%LOCALAPPDATA%\Programs\LightweightRGB` |
 | Settings | `%APPDATA%\LightweightRGB\settings.json` |
 | Log (status changes and errors only) | `%APPDATA%\LightweightRGB\log.txt` |
-| Start with Windows | Registry: `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, value `LightweightRGB` |
+| Start with Windows (only if you turn it on) | Registry: `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, value `LightweightRGB` |
 
 ## Uninstall
 
-1. Right-click the tray icon, untick **Start with Windows**, then choose **Exit**.
-2. Delete the folder you installed to (for example `%LOCALAPPDATA%\Programs\LightweightRGB`) and `%APPDATA%\LightweightRGB`.
+- **Installed with the installer:** open Settings → Apps → Installed apps, find **Lightweight RGB** and choose **Uninstall**. It closes the app, removes it with its shortcuts and startup entry, and asks whether to remove your settings too.
+- **Portable:** right-click the tray icon, untick **Start with Windows**, choose **Exit**, then delete the app's folder and `%APPDATA%\LightweightRGB`.
+
+## Build it yourself
+
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and [Inno Setup 6](https://jrsoftware.org/isdl.php). From the repository folder, run:
+
+```powershell
+.\build.ps1
+```
+
+It creates the installer, the portable zip and `SHA256SUMS.txt` in `dist\`. Official releases are built only by GitHub Actions from the tagged source ([workflow](.github/workflows/release.yml)), never on a personal PC.
 
 ## Troubleshooting
 
@@ -97,5 +109,7 @@ Protocol details were learned from [OpenRGB](https://openrgb.org)'s GPL-2.0 Cors
 ## License
 
 [MIT](LICENSE). This is unofficial software that talks to the keyboard through an undocumented protocol, and it has only been tested on one K65 PLUS over USB. Use it at your own risk.
+
+The downloads include third-party notices for the .NET app host and Inno Setup; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Corsair, iCUE, K65 and Slipstream are trademarks of their respective owners, as is Windows. They're used here only to say which keyboard this app works with.

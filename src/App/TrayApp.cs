@@ -16,7 +16,15 @@ public sealed class TrayApp : ApplicationContext
         var settings = AppSettings.Load();
         if (!settings.FirstRunDone)
         {
-            try { Autostart.Enabled = true; } catch { }
+            // First run: ask before adding anything to Windows startup.
+            var answer = MessageBox.Show(
+                "Start Lightweight RGB automatically when you sign in to Windows?\n\n" +
+                "That's what keeps your lighting after a restart. You can change this any time from the tray icon.",
+                "Lightweight RGB", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (answer == DialogResult.Yes)
+            {
+                try { Autostart.Enabled = true; } catch { }
+            }
             settings.FirstRunDone = true;
             try { settings.Save(); } catch { }
             showEditor = true;
@@ -45,6 +53,9 @@ public sealed class TrayApp : ApplicationContext
 
     /// <summary>Thread-safe: open the editor (used when the exe is launched a second time).</summary>
     public void RequestShowEditor() => Ui(ShowEditor);
+
+    /// <summary>Thread-safe: exit the app and hand the keyboard back (used by "--exit").</summary>
+    public void RequestExit() => Ui(ExitThread);
 
     private void Ui(Action a)
     {
